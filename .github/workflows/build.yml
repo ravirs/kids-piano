@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths-ignore: ["**.md"]
 permissions:
-  contents: read
+  contents: write # to save screenshots on the screenshots branch
 jobs:
   test:
     runs-on: macos-latest
@@ -21,6 +21,8 @@ jobs:
           ipad=$(pick iPad); iphone=$(pick iPhone)
           xcodebuild build-for-testing -project KidsPiano.xcodeproj -scheme KidsPiano \
             -destination "generic/platform=iOS Simulator" -derivedDataPath build | grep -E "error|warning: |BUILD"
+          # A cold simulator can take longer to start than the tests will wait.
+          for device in ipad iphone; do xcrun simctl bootstatus "${!device}" -b; done
           failed=0
           for device in ipad iphone; do
             xcodebuild test-without-building -project KidsPiano.xcodeproj -scheme KidsPiano \
@@ -29,9 +31,21 @@ jobs:
             xcrun xcresulttool export attachments --path "$device.xcresult" --output-path "screenshots/$device" || true
           done
           exit $failed
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: screenshots
-          path: screenshots
-          retention-days: 7
+      - name: Save the screenshots on their own branch
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          cd screenshots
+          python3 - <<'PY'
+          import json, os
+          for device in ("ipad", "iphone"):
+              if not os.path.exists(f"{device}/manifest.json"): continue
+              for test in json.load(open(f"{device}/manifest.json")):
+                  for item in test["attachments"]:
+                      name = item["suggestedHumanReadableName"].split("_")[0]
+                      if name[:1].isdigit(): os.rename(f"{device}/{item['exportedFileName']}", f"{device}-{name}.png")
+          PY
+          rm -rf ipad iphone
+          git init -q -b screenshots
+          git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Screenshots from ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" screenshots

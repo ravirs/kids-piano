@@ -59,8 +59,9 @@ private struct Wiggle: ViewModifier {
     let misses: Int
 
     func body(content: Content) -> some View {
+        let strength: CGFloat = reduceMotion ? 0 : 1
         content.keyframeAnimator(initialValue: 0.0, trigger: misses) { view, x in
-            view.offset(x: reduceMotion ? 0 : x)
+            view.offset(x: x * strength)
         } keyframes: { _ in
             LinearKeyframe(-5, duration: 0.06)
             LinearKeyframe(5, duration: 0.08)
