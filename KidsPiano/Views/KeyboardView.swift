@@ -52,7 +52,7 @@ private struct KeyView: View {
                 if isPressed || isTarget {
                     shape.fill(color.opacity(isPressed ? 0.75 : 0.4))
                 }
-                VStack(spacing: 4) {
+                VStack(spacing: 13) {
                     if let finger {
                         Text("\(finger)")
                             .font(.system(size: 22, weight: .heavy, design: .rounded))

@@ -29,6 +29,7 @@ struct HomeView: View {
 
     private var menu: some View {
         GeometryReader { proxy in
+            let isLarge = proxy.size.height > 600
             HStack(spacing: 16) {
                 VStack(spacing: 8) {
                     TreeView(ornaments: app.ornaments)
@@ -47,14 +48,14 @@ struct HomeView: View {
                 .frame(width: proxy.size.width * 0.3)
 
                 ScrollView {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 14)], spacing: 14) {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: isLarge ? 220 : 130), spacing: 14)], spacing: 14) {
                         ForEach(SongLibrary.all) { song in
-                            Card(picture: song.picture, title: song.title, level: song.level, isDone: app.ornaments.contains(song.id)) {
+                            Card(picture: song.picture, title: song.title, level: song.level, isDone: app.ornaments.contains(song.id), isLarge: isLarge) {
                                 destination = .song(song.id)
                             }
                             .accessibilityIdentifier("song-\(song.id)")
                         }
-                        Card(picture: "🎹", title: "Free play", level: nil, isDone: false) { destination = .freePlay }
+                        Card(picture: "🎹", title: "Free play", level: nil, isDone: false, isLarge: isLarge) { destination = .freePlay }
                             .accessibilityIdentifier("free-play")
                     }
                     .padding(.vertical, 16)
@@ -71,14 +72,15 @@ private struct Card: View {
     let title: String
     let level: Int?
     let isDone: Bool
+    let isLarge: Bool
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             VStack(spacing: 6) {
-                Text(picture).font(.system(size: 54))
+                Text(picture).font(.system(size: isLarge ? 96 : 50))
                 Text(title)
-                    .font(.system(.headline, design: .rounded))
+                    .font(.system(isLarge ? .title2 : .headline, design: .rounded, weight: .semibold))
                     .foregroundStyle(.black)
                     .multilineTextAlignment(.center)
                     .lineLimit(2, reservesSpace: true)
@@ -92,7 +94,7 @@ private struct Card: View {
                 }
                 .frame(height: 10)
             }
-            .padding(12)
+            .padding(isLarge ? 20 : 12)
             .frame(maxWidth: .infinity)
             .background(.white, in: RoundedRectangle(cornerRadius: 22))
             .overlay(alignment: .topTrailing) {
@@ -115,7 +117,7 @@ struct TreeView: View {
 
     /// Spots on the tree, as fractions of its width and height. One per song.
     private static let spots: [(x: CGFloat, y: CGFloat)] = [
-        (0.50, 0.29), (0.38, 0.46), (0.61, 0.48), (0.27, 0.69), (0.50, 0.65), (0.73, 0.70), (0.50, 0.81),
+        (0.50, 0.29), (0.39, 0.50), (0.61, 0.50), (0.30, 0.81), (0.50, 0.65), (0.70, 0.81), (0.50, 0.82),
     ]
 
     var body: some View {

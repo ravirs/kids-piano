@@ -11,6 +11,7 @@ struct KidsPianoApp: App {
                 .environment(app)
                 .preferredColorScheme(.light)
                 .persistentSystemOverlays(.hidden)
+                .statusBarHidden()
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .active { app.audio.start() }
                     // Keep the screen on while the child finds the next key.

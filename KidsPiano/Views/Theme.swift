@@ -26,14 +26,16 @@ enum Theme {
 
 /// Large round picture button, sized for small hands.
 struct RoundButton: View {
+    /// An SF Symbol name, or an emoji when `isEmoji` is on.
     let symbol: String
+    var isEmoji = false
     let label: String
     var tint: Color = .white
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            Image(systemName: symbol)
+            (isEmoji ? Text(symbol) : Text(Image(systemName: symbol)))
                 .font(.system(size: 26, weight: .bold))
                 .foregroundStyle(tint == .white ? Color(red: 0.09, green: 0.16, blue: 0.36) : .white)
                 .frame(width: 60, height: 60)

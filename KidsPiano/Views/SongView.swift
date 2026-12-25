@@ -138,7 +138,7 @@ private struct CelebrationView: View {
 
     var body: some View {
         ZStack {
-            Color.black.opacity(0.55).ignoresSafeArea()
+            Color(red: 0.05, green: 0.09, blue: 0.22).opacity(0.85).ignoresSafeArea()
             SnowView().ignoresSafeArea()
             VStack(spacing: 14) {
                 Text(song.picture).font(.system(size: 96))
@@ -148,7 +148,7 @@ private struct CelebrationView: View {
                     .accessibilityIdentifier("you-did-it")
                 HStack(spacing: 28) {
                     RoundButton(symbol: "arrow.counterclockwise", label: "Play again", tint: Theme.color(for: 60), action: onAgain)
-                    RoundButton(symbol: "tree.fill", label: "See the tree", tint: Color(red: 0.12, green: 0.47, blue: 0.27), action: onHome)
+                    RoundButton(symbol: "🎄", isEmoji: true, label: "See the tree", action: onHome)
                 }
             }
         }

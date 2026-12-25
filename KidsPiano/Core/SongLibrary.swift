@@ -5,11 +5,11 @@ enum SongLibrary {
         Jin-/E4/1 gle/E4/1 bells,/E4/2 jin-/E4/1 gle/E4/1 bells,/E4/2
         jin-/E4/1 gle/G4/1 all/C4/1.5 the/D4/0.5 way!/E4/4
         Oh/F4/1 what/F4/1 fun/F4/1.5 it/F4/0.5 is/F4/1 to/E4/1 ride/E4/1 in/E4/0.5 a/E4/0.5
-        one-/E4/1 horse/D4/1 o-/D4/1 pen/E4/1 sleigh,/D4/2 hey!/G4/2
+        one/E4/1 horse/D4/1 o-/D4/1 pen/E4/1 sleigh,/D4/2 hey!/G4/2
         Jin-/E4/1 gle/E4/1 bells,/E4/2 jin-/E4/1 gle/E4/1 bells,/E4/2
         jin-/E4/1 gle/G4/1 all/C4/1.5 the/D4/0.5 way!/E4/4
         Oh/F4/1 what/F4/1 fun/F4/1.5 it/F4/0.5 is/F4/1 to/E4/1 ride/E4/1 in/E4/0.5 a/E4/0.5
-        one-/G4/1 horse/G4/1 o-/F4/1 pen/D4/1 sleigh!/C4/4
+        one/G4/1 horse/G4/1 o-/F4/1 pen/D4/1 sleigh!/C4/4
         """),
         Song(id: "joy-to-the-world", title: "Joy to the World", picture: "🎺", level: 1, beatsPerMinute: 76, melody: """
         Joy/C5/1 to/B4/0.75 the/A4/0.25 world,/G4/1.5 the/F4/0.5 Lord/E4/1 is/D4/1 come!/C4/1.5
