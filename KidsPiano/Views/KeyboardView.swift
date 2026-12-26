@@ -23,7 +23,7 @@ struct KeyboardView: View {
                         .frame(width: key.frame.width, height: key.frame.height)
                         .offset(x: key.frame.minX, y: key.frame.minY)
                         .accessibilityElement(children: .ignore)
-                        .accessibilityLabel(Pitch.letter(key.midi) + (key.isBlack ? " sharp" : ""))
+                        .accessibilityLabel(Pitch.name(key.midi))
                         .accessibilityHint(target == key.midi ? "Press this key next" : "")
                         .accessibilityAddTraits(.isButton)
                         .accessibilityIdentifier("key-\(key.midi)")

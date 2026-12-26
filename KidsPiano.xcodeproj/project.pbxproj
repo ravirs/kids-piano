@@ -27,6 +27,7 @@
 		61759C0664363B16D16A6562 /* piano-75.wav in Resources */ = {isa = PBXBuildFile; fileRef = 8A2EC1553CEEC33A8C5BF359 /* piano-75.wav */; };
 		6BDC89F51B6D3E080CA50EA5 /* piano-62.wav in Resources */ = {isa = PBXBuildFile; fileRef = 8A81D0FD6B09CE5A70868FCC /* piano-62.wav */; };
 		787F2C6BE8436F412EAD3543 /* piano-79.wav in Resources */ = {isa = PBXBuildFile; fileRef = 3EF19687B37DA9DE70621A8F /* piano-79.wav */; };
+		A1B2C3D4E5F60718293A4B5D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5C /* PrivacyInfo.xcprivacy */; };
 		7C6A2B855B8AEE3F52BA572E /* KeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21B49D0EAE9DBB76FB1C67E3 /* KeyboardView.swift */; };
 		846254196269467C08986E97 /* piano-78.wav in Resources */ = {isa = PBXBuildFile; fileRef = A262E92AE3652208FC924A58 /* piano-78.wav */; };
 		89DCBA9EDACCBE3E9EC66F66 /* CoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66540D1B45B1084564C9311D /* CoreTests.swift */; };
@@ -34,6 +35,7 @@
 		8FBFF37F697A10A4C98E725A /* piano-61.wav in Resources */ = {isa = PBXBuildFile; fileRef = A98339C617B7C888F42C5B77 /* piano-61.wav */; };
 		9CB8E25A83305D7A58FBA4D1 /* piano-63.wav in Resources */ = {isa = PBXBuildFile; fileRef = A16FCC6B30832DFE7A9B9FF3 /* piano-63.wav */; };
 		B25A37FF3EE6379578C33FE4 /* PianoAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91DE7F9F8AE32934F4BEA4D5 /* PianoAudio.swift */; };
+		A1D0C5E27B9F4836D2E7F101 /* MIDIKeyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0C5E27B9F4836D2E7F102 /* MIDIKeyboard.swift */; };
 		B5E515352316D0F7E4ED7595 /* piano-71.wav in Resources */ = {isa = PBXBuildFile; fileRef = EC09B318688D55076355D19F /* piano-71.wav */; };
 		BC74BF2E702AEF8AF60C3708 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 970D72CDD05DB4B979481486 /* Assets.xcassets */; };
 		C59FCBDA1FBD277CA73950B3 /* piano-70.wav in Resources */ = {isa = PBXBuildFile; fileRef = 756CC2B40E3548DD5F70F948 /* piano-70.wav */; };
@@ -75,6 +77,7 @@
 		35129F58565C7B9D18BDACF1 /* LessonProgress.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LessonProgress.swift; sourceTree = "<group>"; };
 		3DB1CE48DE7D2CF73DFED249 /* HomeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		3EF19687B37DA9DE70621A8F /* piano-79.wav */ = {isa = PBXFileReference; includeInIndex = 1; path = "piano-79.wav"; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B5C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		3F9E892A3F48FD12B3709587 /* piano-76.wav */ = {isa = PBXFileReference; includeInIndex = 1; path = "piano-76.wav"; sourceTree = "<group>"; };
 		438EA688569D5523E92264C4 /* piano-74.wav */ = {isa = PBXFileReference; includeInIndex = 1; path = "piano-74.wav"; sourceTree = "<group>"; };
 		47E0DECF3BF121F2D710C413 /* KidsPianoApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KidsPianoApp.swift; sourceTree = "<group>"; };
@@ -91,6 +94,7 @@
 		8A2EC1553CEEC33A8C5BF359 /* piano-75.wav */ = {isa = PBXFileReference; includeInIndex = 1; path = "piano-75.wav"; sourceTree = "<group>"; };
 		8A81D0FD6B09CE5A70868FCC /* piano-62.wav */ = {isa = PBXFileReference; includeInIndex = 1; path = "piano-62.wav"; sourceTree = "<group>"; };
 		91DE7F9F8AE32934F4BEA4D5 /* PianoAudio.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PianoAudio.swift; sourceTree = "<group>"; };
+		A1D0C5E27B9F4836D2E7F102 /* MIDIKeyboard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MIDIKeyboard.swift; sourceTree = "<group>"; };
 		970D72CDD05DB4B979481486 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		98892CED3395DFA198789D4C /* KidsPianoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KidsPianoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		992D176B4AB8AE034A5E9732 /* KidsPianoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KidsPianoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -147,6 +151,7 @@
 			isa = PBXGroup;
 			children = (
 				F5A9F081836180DA27568E95 /* Piano */,
+				A1B2C3D4E5F60718293A4B5C /* PrivacyInfo.xcprivacy */,
 			);
 			name = Resources;
 			path = Resources;
@@ -204,6 +209,7 @@
 			isa = PBXGroup;
 			children = (
 				91DE7F9F8AE32934F4BEA4D5 /* PianoAudio.swift */,
+				A1D0C5E27B9F4836D2E7F102 /* MIDIKeyboard.swift */,
 			);
 			name = Audio;
 			path = Audio;
@@ -410,6 +416,7 @@
 				EB0BC9E8E207E7C0071308FF /* piano-77.wav in Resources */,
 				846254196269467C08986E97 /* piano-78.wav in Resources */,
 				787F2C6BE8436F412EAD3543 /* piano-79.wav in Resources */,
+				A1B2C3D4E5F60718293A4B5D /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -429,6 +436,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B25A37FF3EE6379578C33FE4 /* PianoAudio.swift in Sources */,
+				A1D0C5E27B9F4836D2E7F101 /* MIDIKeyboard.swift in Sources */,
 				1434839658E1726B9EBD7D94 /* KeyboardLayout.swift in Sources */,
 				D1ACEEC6098636D383C91AE1 /* LessonProgress.swift in Sources */,
 				443550E712B65E613B140E26 /* Song.swift in Sources */,
@@ -498,7 +506,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Kids Piano";
+				INFOPLIST_KEY_CFBundleDisplayName = "Patient Piano";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -545,7 +553,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Kids Piano";
+				INFOPLIST_KEY_CFBundleDisplayName = "Patient Piano";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

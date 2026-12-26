@@ -72,7 +72,16 @@ enum Pitch {
 
     static func isBlack(_ midi: Int) -> Bool { [1, 3, 6, 8, 10].contains(midi % 12) }
 
+    /// The on-screen key that stands for a key on a real keyboard. A real keyboard has many octaves and a young
+    /// child can't tell which is the "right" one, so any octave of the wanted letter counts.
+    static func onScreen(_ midi: Int, range: ClosedRange<Int>, target: Int?) -> Int? {
+        if let target, target % 12 == midi % 12 { return target }
+        return range.filter { $0 % 12 == midi % 12 }.min { abs($0 - midi) < abs($1 - midi) }
+    }
+
     static func letter(_ midi: Int) -> String { letters[midi % 12] }
+
+    static func name(_ midi: Int) -> String { letter(midi) + (isBlack(midi) ? " sharp" : "") }
 
     /// Right thumb on middle C, one finger per white key up to G.
     static func fingerInCPosition(_ midi: Int) -> Int? { [60: 1, 62: 2, 64: 3, 65: 4, 67: 5][midi] }

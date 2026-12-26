@@ -44,8 +44,14 @@ struct SongView: View {
                 CelebrationView(song: lesson.song, onAgain: lesson.restart, onHome: onClose)
             }
         }
-        .onAppear { app.speaker.say("\(lesson.song.title). Press the bouncing key!") }
+        .onAppear {
+            app.keyboard.onDown = lesson.realKeyDown
+            app.keyboard.onUp = lesson.realKeyUp
+            app.speaker.say("\(lesson.song.title). Press the bouncing key!")
+        }
         .onDisappear {
+            app.keyboard.onDown = nil
+            app.keyboard.onUp = nil
             lesson.stopListening()
             app.speaker.stop()
         }
@@ -184,6 +190,7 @@ private struct SnowView: View {
 struct FreePlayView: View {
     @Environment(AppModel.self) private var app
     @State private var pressed: Set<Int> = []
+    private let range = 60...77
     let onClose: () -> Void
 
     var body: some View {
@@ -199,12 +206,24 @@ struct FreePlayView: View {
             }
             .padding(.horizontal, 12)
             .padding(.top, 8)
-            KeyboardView(range: 60...77, pressed: pressed, slides: true) { midi in
+            KeyboardView(range: range, pressed: pressed, slides: true) { midi in
                 app.audio.play(midi)
                 pressed.insert(midi)
             } onUp: { midi in
                 pressed.remove(midi)
             }
+        }
+        .onAppear {
+            app.keyboard.onDown = { midi in
+                if let key = Pitch.onScreen(midi, range: range, target: nil) { pressed.insert(key) }
+            }
+            app.keyboard.onUp = { midi in
+                if let key = Pitch.onScreen(midi, range: range, target: nil) { pressed.remove(key) }
+            }
+        }
+        .onDisappear {
+            app.keyboard.onDown = nil
+            app.keyboard.onUp = nil
         }
     }
 }

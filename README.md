@@ -24,9 +24,9 @@ You need a Mac with Xcode 16 or later, and iOS or iPadOS 17 or later on the devi
 - `KidsPiano/Views` holds the screens.
 - To add a song, copy an entry in `SongLibrary.swift`. Each note is `syllable/pitch/beats`. Add its bar length to `CoreTests.swift`, and a spot for its ornament in `TreeView`.
 
-## Later: a real keyboard
+## Play on a real keyboard
 
-Many digital keyboards connect to an iPad or iPhone over USB MIDI. Notes from one can go to `LessonModel.keyDown` and `keyUp`, which already take standard MIDI note numbers.
+Plug in a digital keyboard that has USB MIDI, and its keys move the song along. The keyboard makes the sound, and any octave of the right letter counts. The grown-ups page shows whether it is connected. `KidsPiano/Audio/MIDIKeyboard.swift` does the listening.
 
 ## Credits
 

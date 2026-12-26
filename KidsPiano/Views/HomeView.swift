@@ -24,7 +24,7 @@ struct HomeView: View {
                 menu
             }
         }
-        .sheet(isPresented: $showsGrownUps) { GrownUpsView() }
+        .sheet(isPresented: $showsGrownUps) { GrownUpsGate() }
     }
 
     private var menu: some View {
@@ -33,16 +33,21 @@ struct HomeView: View {
             HStack(spacing: 16) {
                 VStack(spacing: 8) {
                     TreeView(ornaments: app.ornaments)
-                    // A long press keeps small fingers out.
-                    Label("Grown-ups: hold", systemImage: "lock.fill")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 14)
-                        .frame(minHeight: 44)
-                        .contentShape(Rectangle())
-                        .onLongPressGesture(minimumDuration: 1.5) { showsGrownUps = true }
-                        .accessibilityAddTraits(.isButton)
-                        .accessibilityAction { showsGrownUps = true }
+                    if app.keyboard.name != nil {
+                        Label("Keyboard connected", systemImage: "pianokeys")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.white)
+                            .accessibilityIdentifier("keyboard-connected")
+                    }
+                    Button { showsGrownUps = true } label: {
+                        Label("Grown-ups", systemImage: "lock.fill")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 14)
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
+                    }
+                        .buttonStyle(.plain)
                         .accessibilityIdentifier("Grown-ups")
                 }
                 .frame(width: proxy.size.width * 0.3)

@@ -13,7 +13,10 @@ struct KidsPianoApp: App {
                 .persistentSystemOverlays(.hidden)
                 .statusBarHidden()
                 .onChange(of: scenePhase) { _, phase in
-                    if phase == .active { app.audio.start() }
+                    if phase == .active {
+                        app.audio.start()
+                        app.keyboard.refresh()
+                    }
                     // Keep the screen on while the child finds the next key.
                     UIApplication.shared.isIdleTimerDisabled = phase == .active
                 }
