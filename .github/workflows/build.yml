@@ -21,14 +21,16 @@ jobs:
           ipad=$(pick iPad); iphone=$(pick iPhone)
           xcodebuild build-for-testing -project KidsPiano.xcodeproj -scheme KidsPiano \
             -destination "generic/platform=iOS Simulator" -derivedDataPath build | grep -E "error|warning: |BUILD"
-          # A cold simulator can take longer to start than the tests will wait.
-          for device in ipad iphone; do xcrun simctl bootstatus "${!device}" -b; done
           failed=0
           for device in ipad iphone; do
+            # A cold simulator can take longer to start than the tests will wait. Two at once can slow
+            # the Mac so much that Xcode finds no simulators at all, so run one at a time.
+            xcrun simctl bootstatus "${!device}" -b | tail -1
             xcodebuild test-without-building -project KidsPiano.xcodeproj -scheme KidsPiano \
-              -destination "id=${!device}" -derivedDataPath build -resultBundlePath "$device.xcresult" \
+              -destination "id=${!device}" -destination-timeout 180 -derivedDataPath build -resultBundlePath "$device.xcresult" \
               | grep -E "error|Test Case|TEST|crash" || failed=1
             xcrun xcresulttool export attachments --path "$device.xcresult" --output-path "screenshots/$device" || true
+            xcrun simctl shutdown "${!device}" || true
           done
           exit $failed
       - name: Save the screenshots on their own branch
