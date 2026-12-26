@@ -1,6 +1,38 @@
 import XCTest
 
 final class PlayThroughTests: XCTestCase {
+    /// The grown-ups page, which has links out of the app, only opens after the right answer.
+    @MainActor
+    func testGrownUpsPageNeedsTheRightAnswer() throws {
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = .landscapeLeft
+        let app = XCUIApplication()
+        app.launchArguments = ["-voiceOn", "NO"]
+        app.launch()
+        XCTAssertTrue(app.buttons["Grown-ups"].waitForExistence(timeout: 20))
+        app.buttons["Grown-ups"].tap()
+
+        let question = app.staticTexts["gate-question"]
+        XCTAssertTrue(question.waitForExistence(timeout: 5))
+        type("1", in: app)
+        XCTAssertTrue(question.waitForExistence(timeout: 2))
+        XCTAssertFalse(app.switches["Spoken prompts"].exists)
+
+        let numbers = question.label.components(separatedBy: CharacterSet.decimalDigits.inverted).compactMap(Int.init)
+        XCTAssertEqual(numbers.count, 2)
+        type("\(numbers[0] * numbers[1])", in: app)
+        XCTAssertTrue(app.navigationBars.buttons["Done"].waitForExistence(timeout: 5))
+        XCTAssertFalse(question.exists)
+    }
+
+    @MainActor
+    private func type(_ answer: String, in app: XCUIApplication) {
+        let field = app.textFields["gate-answer"]
+        field.tap()
+        field.typeText(answer)
+        app.buttons["Continue"].tap()
+    }
+
     /// Plays a whole song by touch, then checks that its ornament is on the tree.
     @MainActor
     func testPlayingASongHangsItsOrnament() {
