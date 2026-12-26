@@ -33,6 +33,12 @@ struct HomeView: View {
             HStack(spacing: 16) {
                 VStack(spacing: 8) {
                     TreeView(ornaments: app.ornaments)
+                    if app.keyboard.name != nil {
+                        Label("Keyboard connected", systemImage: "pianokeys")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.white)
+                            .accessibilityIdentifier("keyboard-connected")
+                    }
                     // A long press keeps small fingers out.
                     Label("Grown-ups: hold", systemImage: "lock.fill")
                         .font(.footnote.weight(.semibold))

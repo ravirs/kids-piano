@@ -14,6 +14,15 @@ struct GrownUpsView: View {
                     Text("Numbers on a key are right-hand fingers. The thumb is 1 and the little finger is 5.")
                     Text("Tap the ear to hear the whole song first.")
                 }
+                Section("Real keyboard") {
+                    if let name = app.keyboard.name {
+                        LabeledContent("Connected", value: name)
+                        LabeledContent("Last key pressed", value: app.keyboard.lastKey.map(Pitch.name) ?? "Press a key to test")
+                    } else {
+                        Text("Not connected. Turn the keyboard on, then plug its USB port into this device with a cable that carries data. A charge-only cable won't work. A device with a Lightning port also needs Apple's Lightning to USB camera adapter.")
+                    }
+                    Text("The sound comes from the keyboard itself, so turn its volume up. Any key with the right letter counts, high or low.")
+                }
                 Section("Settings") {
                     Toggle("Spoken prompts", isOn: $voiceOn)
                     Button("Clear the tree", role: .destructive) { confirmsClear = true }

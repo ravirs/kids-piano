@@ -34,6 +34,7 @@
 		8FBFF37F697A10A4C98E725A /* piano-61.wav in Resources */ = {isa = PBXBuildFile; fileRef = A98339C617B7C888F42C5B77 /* piano-61.wav */; };
 		9CB8E25A83305D7A58FBA4D1 /* piano-63.wav in Resources */ = {isa = PBXBuildFile; fileRef = A16FCC6B30832DFE7A9B9FF3 /* piano-63.wav */; };
 		B25A37FF3EE6379578C33FE4 /* PianoAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91DE7F9F8AE32934F4BEA4D5 /* PianoAudio.swift */; };
+		A1D0C5E27B9F4836D2E7F101 /* MIDIKeyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0C5E27B9F4836D2E7F102 /* MIDIKeyboard.swift */; };
 		B5E515352316D0F7E4ED7595 /* piano-71.wav in Resources */ = {isa = PBXBuildFile; fileRef = EC09B318688D55076355D19F /* piano-71.wav */; };
 		BC74BF2E702AEF8AF60C3708 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 970D72CDD05DB4B979481486 /* Assets.xcassets */; };
 		C59FCBDA1FBD277CA73950B3 /* piano-70.wav in Resources */ = {isa = PBXBuildFile; fileRef = 756CC2B40E3548DD5F70F948 /* piano-70.wav */; };
@@ -91,6 +92,7 @@
 		8A2EC1553CEEC33A8C5BF359 /* piano-75.wav */ = {isa = PBXFileReference; includeInIndex = 1; path = "piano-75.wav"; sourceTree = "<group>"; };
 		8A81D0FD6B09CE5A70868FCC /* piano-62.wav */ = {isa = PBXFileReference; includeInIndex = 1; path = "piano-62.wav"; sourceTree = "<group>"; };
 		91DE7F9F8AE32934F4BEA4D5 /* PianoAudio.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PianoAudio.swift; sourceTree = "<group>"; };
+		A1D0C5E27B9F4836D2E7F102 /* MIDIKeyboard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MIDIKeyboard.swift; sourceTree = "<group>"; };
 		970D72CDD05DB4B979481486 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		98892CED3395DFA198789D4C /* KidsPianoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KidsPianoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		992D176B4AB8AE034A5E9732 /* KidsPianoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KidsPianoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -204,6 +206,7 @@
 			isa = PBXGroup;
 			children = (
 				91DE7F9F8AE32934F4BEA4D5 /* PianoAudio.swift */,
+				A1D0C5E27B9F4836D2E7F102 /* MIDIKeyboard.swift */,
 			);
 			name = Audio;
 			path = Audio;
@@ -429,6 +432,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B25A37FF3EE6379578C33FE4 /* PianoAudio.swift in Sources */,
+				A1D0C5E27B9F4836D2E7F101 /* MIDIKeyboard.swift in Sources */,
 				1434839658E1726B9EBD7D94 /* KeyboardLayout.swift in Sources */,
 				D1ACEEC6098636D383C91AE1 /* LessonProgress.swift in Sources */,
 				443550E712B65E613B140E26 /* Song.swift in Sources */,

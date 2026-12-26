@@ -9,6 +9,7 @@ final class AppModel {
 
     @ObservationIgnored let audio = PianoAudio()
     @ObservationIgnored let speaker = Speaker()
+    @ObservationIgnored let keyboard = MIDIKeyboard()
     private(set) var ornaments: Set<String>
 
     init() {
@@ -28,7 +29,7 @@ final class AppModel {
     private func save() { UserDefaults.standard.set(Array(ornaments), forKey: Self.ornamentsKey) }
 }
 
-/// Runs one song. Keys arrive as plain MIDI note numbers, so a real keyboard can call the same methods later.
+/// Runs one song. Keys arrive as plain MIDI note numbers, from the screen or from a real keyboard.
 @MainActor
 @Observable
 final class LessonModel {
@@ -40,6 +41,8 @@ final class LessonModel {
 
     @ObservationIgnored private let app: AppModel
     @ObservationIgnored private var demo: Task<Void, Never>?
+    /// Which on-screen key each held real key lit up.
+    @ObservationIgnored private var realKeys: [Int: Int] = [:]
 
     var song: Song { progress.song }
 
@@ -48,10 +51,25 @@ final class LessonModel {
         self.app = app
     }
 
-    func keyDown(_ midi: Int) {
+    func keyDown(_ midi: Int) { press(midi, sounds: true) }
+
+    /// A real keyboard makes its own sound, so the app stays quiet.
+    func realKeyDown(_ midi: Int) {
+        if isListening { stopListening() }
+        guard let key = Pitch.onScreen(midi, range: song.keyRange, target: progress.current?.midi) else { return }
+        realKeys[midi] = key
+        press(key, sounds: false)
+    }
+
+    func realKeyUp(_ midi: Int) {
+        guard let key = realKeys.removeValue(forKey: midi), !realKeys.values.contains(key) else { return }
+        keyUp(key)
+    }
+
+    private func press(_ midi: Int, sounds: Bool) {
         if isListening { stopListening() }
         app.speaker.stop()
-        app.audio.play(midi)
+        if sounds { app.audio.play(midi) }
         pressed.insert(midi)
         switch progress.press(midi) {
         case .wrong: misses += 1
